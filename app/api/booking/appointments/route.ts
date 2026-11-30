@@ -10,7 +10,7 @@ import { getBookingErrorMessage } from "@/lib/booking/errors";
 // export const runtime = "nodejs";
 
 function generateBookingReference() {
-    return `THE-UPPER-HAND-${randomBytes(4).toString("hex").toUpperCase()}`;
+    return `SALON-MEYERLAND-${randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
 function isOverlapConflict(error: unknown): boolean {

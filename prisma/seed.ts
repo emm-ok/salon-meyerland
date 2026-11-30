@@ -827,7 +827,7 @@ async function seedAppointments() {
 
     const definitions = [
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-001",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-001",
             customerPhone: "+17135550101",
             barberSlug: "marcus-james",
             serviceSlug: "classic-haircut",
@@ -841,7 +841,7 @@ async function seedAppointments() {
             internalNotes: "Sample completed appointment.",
         },
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-002",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-002",
             customerPhone: "+17135550102",
             barberSlug: "daniel-brooks",
             serviceSlug: "haircut-and-beard",
@@ -855,7 +855,7 @@ async function seedAppointments() {
             internalNotes: "Sample completed appointment.",
         },
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-003",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-003",
             customerPhone: "+17135550103",
             barberSlug: "alex-morgan",
             serviceSlug: "skin-fade",
@@ -869,7 +869,7 @@ async function seedAppointments() {
             internalNotes: "Sample completed appointment.",
         },
         {
-            reference: "THE-UPPER-HAND-SEED-CANCELLED-001",
+            reference: "SALON-MEYERLAND-SEED-CANCELLED-001",
             customerPhone: "+17135550104",
             barberSlug: "marcus-james",
             serviceSlug: "beard-trim-and-shape",
@@ -884,7 +884,7 @@ async function seedAppointments() {
             cancellationReason: "Customer requested cancellation.",
         },
         {
-            reference: "THE-UPPER-HAND-SEED-NOSHOW-001",
+            reference: "SALON-MEYERLAND-SEED-NOSHOW-001",
             customerPhone: "+17135550105",
             barberSlug: "daniel-brooks",
             serviceSlug: "classic-haircut",
@@ -898,7 +898,7 @@ async function seedAppointments() {
             internalNotes: "Customer did not arrive.",
         },
         {
-            reference: "THE-UPPER-HAND-SEED-PENDING-001",
+            reference: "SALON-MEYERLAND-SEED-PENDING-001",
             customerPhone: "+17135550106",
             barberSlug: "marcus-james",
             serviceSlug: "classic-haircut",
@@ -912,7 +912,7 @@ async function seedAppointments() {
             internalNotes: null,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-CONFIRMED-001",
+            reference: "SALON-MEYERLAND-SEED-CONFIRMED-001",
             customerPhone: "+17135550107",
             barberSlug: "alex-morgan",
             serviceSlug: "haircut-and-beard",
@@ -1027,7 +1027,7 @@ async function seedAppointments() {
 async function seedPayments() {
     const paymentDefinitions = [
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-001",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-001",
             amount: 35,
             status: "PAID" as const,
             method: "CARD" as const,
@@ -1036,7 +1036,7 @@ async function seedPayments() {
             paid: true,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-002",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-002",
             amount: 60,
             status: "PAID" as const,
             method: "CASH" as const,
@@ -1045,7 +1045,7 @@ async function seedPayments() {
             paid: true,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-COMPLETED-003",
+            reference: "SALON-MEYERLAND-SEED-COMPLETED-003",
             amount: 40,
             status: "PAID" as const,
             method: "ONLINE" as const,
@@ -1054,7 +1054,7 @@ async function seedPayments() {
             paid: true,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-CANCELLED-001",
+            reference: "SALON-MEYERLAND-SEED-CANCELLED-001",
             amount: 25,
             status: "REFUNDED" as const,
             method: "CARD" as const,
@@ -1064,7 +1064,7 @@ async function seedPayments() {
             refunded: true,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-NOSHOW-001",
+            reference: "SALON-MEYERLAND-SEED-NOSHOW-001",
             amount: 35,
             status: "FAILED" as const,
             method: "CARD" as const,
@@ -1073,7 +1073,7 @@ async function seedPayments() {
             paid: false,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-PENDING-001",
+            reference: "SALON-MEYERLAND-SEED-PENDING-001",
             amount: 35,
             status: "PENDING" as const,
             method: null,
@@ -1082,7 +1082,7 @@ async function seedPayments() {
             paid: false,
         },
         {
-            reference: "THE-UPPER-HAND-SEED-CONFIRMED-001",
+            reference: "SALON-MEYERLAND-SEED-CONFIRMED-001",
             amount: 30,
             status: "PROCESSING" as const,
             method: "ONLINE" as const,
@@ -1198,21 +1198,21 @@ async function upsertManualPayment(
 async function seedReviews() {
     const definitions = [
         {
-            appointmentReference: "THE-UPPER-HAND-SEED-COMPLETED-001",
+            appointmentReference: "SALON-MEYERLAND-SEED-COMPLETED-001",
             rating: 5,
             comment:
                 "Excellent service. The haircut was exactly what I wanted, and the attention to detail was impressive.",
             isPublished: true,
         },
         {
-            appointmentReference: "THE-UPPER-HAND-SEED-COMPLETED-002",
+            appointmentReference: "SALON-MEYERLAND-SEED-COMPLETED-002",
             rating: 5,
             comment:
                 "Great experience from start to finish. Clean cut and excellent beard shaping.",
             isPublished: true,
         },
         {
-            appointmentReference: "THE-UPPER-HAND-SEED-COMPLETED-003",
+            appointmentReference: "SALON-MEYERLAND-SEED-COMPLETED-003",
             rating: 4,
             comment:
                 "Professional service and a great fade. I will definitely be back.",
