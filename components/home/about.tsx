@@ -34,7 +34,7 @@ export function AboutSection() {
                             <span className="mb-3 h-px w-10 bg-brand-accent" />
 
                             <p className="font-display text-2xl italic sm:text-3xl">
-                                The Upper Hand.
+                                Salon Meyerland.
                             </p>
 
                             <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/65">
@@ -81,7 +81,7 @@ export function AboutSection() {
                             href="/about"
                             className="group mt-10 inline-flex items-center gap-4 bg-brand px-7 py-4 text-sm font-semibold !text-white transition-colors duration-300 hover:bg-brand-dark"
                         >
-                            More About The Upper Hand
+                            More About Salon Meyerland
 
                             <ArrowUpRight
                                 size={17}

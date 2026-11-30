@@ -90,7 +90,7 @@ export async function POST(request: Request) {
                 from: fromEmail,
                 to: [toEmail],
                 reply_to: email,
-                subject: `The Upper Hand Salon enquiry: ${subject}`,
+                subject: `Salon Meyerland enquiry: ${subject}`,
                 html: `
           <div style="font-family: Arial, sans-serif; color: #252220; line-height: 1.7;">
             <h2 style="color: #702C3B;">New website enquiry</h2>

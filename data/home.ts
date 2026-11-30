@@ -13,10 +13,10 @@ export const homeContent = {
     },
 
     introduction: {
-        eyebrow: "WELCOME TO THE UPPER HAND SALON",
+        eyebrow: "WELCOME TO SALON MEYERLAND",
         title: "Where good grooming becomes an experience.",
         description:
-            "At The Upper Hand Salon, we believe a great haircut is about more than appearance. It's about confidence, personal style, and taking the time to get every detail right.",
+            "At Salon Meyerland, we believe a great haircut is about more than appearance. It's about confidence, personal style, and taking the time to get every detail right.",
         secondaryDescription:
             "From the moment you walk through our doors, expect a welcoming atmosphere, skilled hands, and an experience built around you.",
     },
@@ -64,7 +64,7 @@ export const homeContent = {
     ],
 
     about: {
-        eyebrow: "THE UPPER HAND EXPERIENCE",
+        eyebrow: "SALON MEYERLAND EXPERIENCE",
         title: "Precision in every detail. Confidence in every cut.",
         description:
             "We bring together craftsmanship, personal attention, and a genuine appreciation for the art of barbering. Every appointment is an opportunity to look your best and leave feeling even better.",
@@ -115,10 +115,10 @@ export const homeContent = {
 
 
 export const galleryContent = {
-    eyebrow: "THE UPPER HAND STANDARD",
+    eyebrow: "SALON MEYERLAND STANDARD",
     title: "A closer look at the craft.",
     description:
-        "From clean fades to carefully finished styles, take a look at the work, atmosphere, and attention to detail that define The Upper Hand experience.",
+        "From clean fades to carefully finished styles, take a look at the work, atmosphere, and attention to detail that define Salon Meyerland experience.",
     images: [
         {
             id: "gallery-01",
@@ -138,7 +138,7 @@ export const galleryContent = {
             id: "gallery-03",
             src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
             alt: "Interior of a contemporary barbershop",
-            label: "The Upper Hand atmosphere",
+            label: "Salon Meyerland atmosphere",
             className: "",
         },
         {
@@ -155,7 +155,7 @@ export const testimonialsContent = {
     eyebrow: "A WORD FROM OUR CLIENTS",
     title: "Good experiences speak for themselves.",
     description:
-        "A great grooming experience is one worth coming back for. Here's what clients can say about their time at The Upper Hand.",
+        "A great grooming experience is one worth coming back for. Here's what clients can say about their time at Salon Meyerland.",
     testimonials: [
         {
             id: "review-01",
@@ -185,12 +185,12 @@ export const visitContent = {
     eyebrow: "PLAN YOUR VISIT",
     title: "Make time for a better grooming experience.",
     description:
-        "Visit The Upper Hand Salon in Houston, Texas. Get in touch with our team or book your next appointment at a time that works for you.",
+        "Visit Salon Meyerland in Houston, Texas. Get in touch with our team or book your next appointment at a time that works for you.",
     location: {
-        name: "The Upper Hand Salon",
+        name: "Salon Meyerland",
         address: "Houston, Texas, USA",
         directionsUrl:
-            "https://www.google.com/maps/search/?api=1&query=The Upper Hand+Salon+Houston+Texas",
+            "https://www.google.com/maps/search/?api=1&query=Salon Meyerland+Salon+Houston+Texas",
     },
     // Replace these illustrative hours with the salon's confirmed schedule.
     hours: [
@@ -206,7 +206,7 @@ export const visitContent = {
 
 export const finalCtaContent = {
     eyebrow: "YOUR NEXT GREAT LOOK STARTS HERE",
-    title: "Look sharp. Feel confident. Make it The Upper Hand.",
+    title: "Look sharp. Feel confident. Make it Salon Meyerland.",
     description:
         "Good grooming starts with making time for yourself. Choose your service, find a time that suits you, and leave the rest to us.",
     buttonLabel: "Book Your Appointment",

@@ -16,12 +16,12 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Upper Hand Salon | Premium Grooming in Houston",
-    template: "%s | The Upper Hand Salon",
+    default: "Salon Meyerland | Premium Grooming in Houston",
+    template: "%s | Salon Meyerland",
   },
   description:
-    "Experience premium barbering and grooming at The Upper Hand Salon in Houston, Texas. Explore our services and book your next appointment.",
-  applicationName: "The Upper Hand Salon",
+    "Experience premium barbering and grooming at Salon Meyerland in Houston, Texas. Explore our services and book your next appointment.",
+  applicationName: "Salon Meyerland",
   metadataBase: new URL("https://example.com"),
 };
 

@@ -15,9 +15,9 @@ import { Suspense } from "react";
 import { ServicesPageSkeleton } from "@/components/skeletons/page-skeletons";
 
 export const metadata: Metadata = {
-    title: "Our Services | The Upper Hand Salon",
+    title: "Our Services | Salon Meyerland",
     description:
-        "Explore The Upper Hand Salon's haircut, beard grooming, hair treatment, and premium grooming services in Houston, Texas.",
+        "Explore Salon Meyerland's haircut, beard grooming, hair treatment, and premium grooming services in Houston, Texas.",
 };
 
 export const instant = false;
@@ -43,7 +43,7 @@ async function ServicesContent() {
                         <div>
                             <Reveal>
                                 <p className="eyebrow mb-5">
-                                    THE UPPER HAND SERVICE MENU
+                                 SERVI MeyerlandCE MENU
                                 </p>
                             </Reveal>
 
@@ -141,7 +141,7 @@ async function ServicesContent() {
                             <SectionHeading
                                 eyebrow="READY FOR YOUR NEXT VISIT?"
                                 title="A sharper look starts with the right service."
-                                description="Choose the service that works for you and take the next step towards your The Upper Hand grooming experience."
+                                description="Choose the service that works for you and take the next step towards your groom Meyerlanding experience."
                                 align="left"
                             />
                         </div>
@@ -176,9 +176,9 @@ async function ServicesContent() {
 // import { ServiceExplorer } from "@/components/services/service-explorer";
 // import { services, serviceCategories, } from "@/data/services";
 // export const metadata: Metadata = {
-//     title: "Our Services | The Upper Hand Salon",
+//     title: "Our Services | Salon Meyerland",
 //     description:
-//         "Explore The Upper Hand Salon's haircut, beard grooming, hair treatment, and premium grooming services in Houston, Texas.",
+//         "Explore Salon Meyerland's haircut, beard grooming, hair treatment, and premium grooming services in Houston, Texas.",
 // };
 
 // export default function ServicesPage() {
@@ -191,7 +191,7 @@ async function ServicesContent() {
 //                         <div>
 //                             <Reveal>
 //                                 <p className="eyebrow mb-5">
-//                                     THE UPPER HAND SERVICE MENU
+//                                     SERVI MeyerlandCE MENU
 //                                 </p>
 //                             </Reveal>
 
@@ -263,7 +263,7 @@ async function ServicesContent() {
 //                             <SectionHeading
 //                                 eyebrow="READY FOR YOUR NEXT VISIT?"
 //                                 title="A sharper look starts with the right service."
-//                                 description="Choose the service that works for you and take the next step towards your The Upper Hand grooming experience."
+//                                 description="Choose the service that works for you and take the next step towards your groom Meyerlanding experience."
 //                                 align="left"
 //                             />
 //                         </div>

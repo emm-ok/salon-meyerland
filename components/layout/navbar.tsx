@@ -23,11 +23,11 @@ export function Navbar() {
                 <Link
                     href="/"
                     className="relative z-50 flex flex-col"
-                    aria-label="The Upper Hand Salon home"
+                    aria-label="Salon Meyerland home"
                     onClick={() => setIsOpen(false)}
                 >
                     <span className="font-display text-2xl font-semibold tracking-tight">
-                        The Upper Hand<span className="text-brand">.</span>
+                        Salon Meyerland<span className="text-brand">.</span>
                     </span>
                     <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-muted">
                         Premium Grooming

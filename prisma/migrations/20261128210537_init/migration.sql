@@ -179,7 +179,7 @@ CREATE TABLE "reviews" (
 -- CreateTable
 CREATE TABLE "business_settings" (
     "id" TEXT NOT NULL DEFAULT 'default',
-    "businessName" TEXT NOT NULL DEFAULT 'The Upper Hand Salon',
+    "businessName" TEXT NOT NULL DEFAULT 'Salon Meyerland',
     "tagline" TEXT,
     "email" TEXT,
     "phone" TEXT,

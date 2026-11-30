@@ -57,7 +57,7 @@ export function IntroductionSection() {
                 <div className="mt-20 flex items-center gap-5">
                     <span className="h-px flex-1 bg-border" />
                     <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-light">
-                        The Upper Hand Salon
+                        Salon Meyerland
                     </span>
                     <span className="h-px flex-1 bg-border" />
                 </div>

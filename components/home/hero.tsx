@@ -121,7 +121,7 @@ export function HeroSection() {
                         <span className="hidden h-4 w-px bg-white/25 sm:block" />
 
                         <span className="uppercase tracking-[0.16em]">
-                            The Upper Hand Salon
+                            Salon Meyerland
                         </span>
                     </motion.div>
                 </div>
@@ -129,7 +129,7 @@ export function HeroSection() {
 
             {/* Scroll indicator */}
             <div className="absolute bottom-9 right-[var(--page-gutter)] z-10 hidden items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65 sm:flex">
-                Discover The Upper Hand
+                Discover Salon Meyerland
                 <ArrowDown size={15} className="text-brand-accent" />
             </div>
 

@@ -10,9 +10,9 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { BarberCard } from "@/components/barbers/barber-card";
 
 export const metadata: Metadata = {
-    title: "Our Barbers | The Upper Hand Salon",
+    title: "Our Barbers | Salon Meyerland",
     description:
-        "Meet the professionals behind The Upper Hand Salon. Explore our barbers, their specialties, and book your next grooming experience in Houston, Texas.",
+        "Meet the professionals behind Salon Meyerland. Explore our barbers, their specialties, and book your next grooming experience in Houston, Texas.",
 };
 
 export default function BarbersPage() {
@@ -44,7 +44,7 @@ export default function BarbersPage() {
                                     Behind every great grooming experience is someone who
                                     understands the craft. Get to know the professionals
                                     who bring skill, care, and attention to detail to
-                                    every appointment at The Upper Hand Salon.
+                                    every appointment at Salon Meyerland.
                                 </p>
 
                                 <Link

@@ -9,9 +9,9 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { GalleryExplorer } from "@/components/gallery/gallery-explorer";
 
 export const metadata: Metadata = {
-    title: "Our Gallery | The Upper Hand Salon",
+    title: "Our Gallery | Salon Meyerland",
     description:
-        "Explore The Upper Hand Salon gallery, featuring barbering, precision haircuts, beard grooming, finished styles, and our salon atmosphere in Houston, Texas.",
+        "Explore Salon Meyerland gallery, featuring barbering, precision haircuts, beard grooming, finished styles, and our salon atmosphere in Houston, Texas.",
 };
 
 export default function GalleryPage() {
@@ -24,7 +24,7 @@ export default function GalleryPage() {
                         <div>
                             <Reveal>
                                 <p className="eyebrow mb-5">
-                                    THE UPPER HAND GALLERY
+                                 GALLERY Meyerland
                                 </p>
                             </Reveal>
 
@@ -47,7 +47,7 @@ export default function GalleryPage() {
                                     Great barbering is a combination of skill,
                                     creativity, and attention to detail. Explore
                                     the work, the process, and the atmosphere
-                                    that make up The Upper Hand experience.
+                                    that make up exper Meyerlandience.
                                 </p>
 
                                 <Link
@@ -101,7 +101,7 @@ export default function GalleryPage() {
                             <SectionHeading
                                 eyebrow="MAKE YOUR NEXT LOOK HAPPEN"
                                 title="Your style deserves the same attention to detail."
-                                description="Seen something you like? Visit The Upper Hand Salon and let our team help you find a style that works for you."
+                                description="Seen something you like? Visit Salon Meyerland and let our team help you find a style that works for you."
                                 align="left"
                             />
                         </div>

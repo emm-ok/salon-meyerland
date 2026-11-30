@@ -811,7 +811,7 @@ export function BookingFlow({ service }: BookingFlowProps) {
                             </div>
 
                             <p className="mt-7 text-xs leading-6 text-muted">
-                                By confirming, you are submitting this appointment request to The Upper Hand Salon.
+                                By confirming, you are submitting this appointment request to Salon Meyerland.
                                 Your booking status will be shown in the confirmation.
                             </p>
                         </div>

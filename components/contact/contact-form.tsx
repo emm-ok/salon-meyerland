@@ -89,7 +89,7 @@ export function ContactForm() {
                 </h3>
 
                 <p className="mt-4 max-w-sm text-sm leading-7 text-muted">
-                    Thank you for reaching out to The Upper Hand Salon. We appreciate your
+                    Thank you for reaching out to Salon Meyerland. We appreciate your
                     message and will get back to you as soon as we can.
                 </p>
 

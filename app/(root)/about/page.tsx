@@ -17,9 +17,9 @@ import { Stagger, StaggerItem } from "@/components/shared/stagger";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-    title: "About Us | The Upper Hand Salon",
+    title: "About Us | Salon Meyerland",
     description:
-        "Discover the story, philosophy, and attention to detail behind The Upper Hand Salon — a modern grooming experience in Houston, Texas.",
+        "Discover the story, philosophy, and attention to detail behind Salon Meyerland — a modern grooming experience in Houston, Texas.",
 };
 
 const values = [
@@ -92,8 +92,7 @@ export default function AboutPage() {
                 <Container className="relative z-10">
                     <Reveal>
                         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#D5A9AF]">
-                            The story behind The Upper Hand
-                        </p>
+                            The story behind       Meyerland                   </p>
 
                         <h1 className="max-w-4xl font-[family-name:var(--font-playfair)] text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-8xl">
                             More than a haircut.
@@ -145,7 +144,7 @@ export default function AboutPage() {
                                     The art of looking sharp.
                                 </p>
                                 <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-white/65">
-                                    The Upper Hand Salon
+                                    Salon Meyerland
                                 </p>
                             </div>
                         </Reveal>
@@ -161,7 +160,7 @@ export default function AboutPage() {
 
                             <div className="mt-8 max-w-xl space-y-5 text-sm leading-8 text-muted sm:text-base">
                                 <p>
-                                    The Upper Hand Salon is built around a simple idea: looking after
+                                    Salon Meyerland is built around a simple idea: looking after
                                     yourself should be an experience worth making time for.
                                 </p>
 
@@ -251,7 +250,7 @@ export default function AboutPage() {
                     <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
                         <Reveal>
                             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-brand">
-                                The Upper Hand experience
+                                exper Meyerlandience
                             </p>
 
                             <h2 className="font-[family-name:var(--font-playfair)] text-4xl leading-[1.15] text-foreground sm:text-5xl lg:text-6xl">
@@ -308,7 +307,7 @@ export default function AboutPage() {
 
                         <p className="mt-5 text-sm leading-7 text-muted sm:text-base">
                             The standards we hold ourselves to shape every part of the
-                            The Upper Hand Salon experience.
+                            Salon Meyerland experience.
                         </p>
                     </Reveal>
 

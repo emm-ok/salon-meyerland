@@ -14,8 +14,8 @@ type PageProps = {
 };
 
 export const metadata: Metadata = {
-    title: "Complete Your Booking | The Upper Hand Salon",
-    description: "Choose your barber, appointment time and book your visit to The Upper Hand Salon.",
+    title: "Complete Your Booking | Salon Meyerland",
+    description: "Choose your barber, appointment time and book your visit to Salon Meyerland.",
 };
 
 export const instant = false;

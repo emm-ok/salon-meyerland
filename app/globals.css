@@ -1,41 +1,42 @@
 
 @import "tailwindcss";
 
-/* 
-   THE UPPER HAND SALON
-   Brand: Contemporary Luxury / Evergreen & Champagne
- */
+/* =========================================================
+   SALON MEYERLAND — DESIGN SYSTEM
+   Direction: Modern Luxury / Warm Editorial
+========================================================= */
 
 :root {
   /* Brand */
-  --brand: #183B35;
-  --brand-dark: #102B27;
-  --brand-light: #8FA99A;
-  --brand-accent: #B58A55;
+  --brand: #684C45;
+  --brand-dark: #46332F;
+  --brand-light: #927267;
+  --brand-accent: #B58F7A;
+  --brand-accent-soft: #D9BDAA;
 
   /* Backgrounds */
-  --background: #F5F2EA;
-  --background-soft: #ECEDE6;
-  --background-dark: #102B27;
-  --surface: #FFFEFA;
-  --surface-muted: #F0EEE7;
+  --background: #F6F1EB;
+  --background-soft: #EAE1D8;
+  --background-dark: #292522;
+  --surface: #FFFCF8;
+  --surface-muted: #F0E9E1;
 
   /* Typography */
-  --foreground: #252D29;
-  --foreground-soft: #414B45;
-  --muted: #747D76;
-  --muted-light: #A2AAA3;
-  --text-on-dark: #F5F2EA;
+  --foreground: #292522;
+  --foreground-soft: #514640;
+  --muted: #80756E;
+  --muted-light: #A99D95;
+  --text-on-dark: #F6F1EB;
 
   /* Borders */
-  --border: #E2E2D9;
-  --border-dark: #354B43;
-  --border-accent: #B58A55;
+  --border: #E5DBD1;
+  --border-dark: #594740;
+  --border-accent: #C6A38F;
 
   /* Utility */
-  --success: #39765C;
-  --error: #B84A45;
-  --warning: #B58A55;
+  --success: #47765C;
+  --error: #B64A46;
+  --warning: #B58F4E;
 
   /* Layout */
   --container-width: 1440px;
@@ -45,12 +46,12 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xl: 22px;
 }
 
-/* 
+/* =========================================================
    TAILWIND CSS V4 THEME MAPPINGS
- */
+========================================================= */
 
 @theme inline {
   /* Brand */
@@ -58,6 +59,7 @@
   --color-brand-dark: var(--brand-dark);
   --color-brand-light: var(--brand-light);
   --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-soft: var(--brand-accent-soft);
 
   /* Backgrounds */
   --color-background: var(--background);
@@ -88,9 +90,9 @@
   --font-display: var(--font-playfair);
 }
 
-/* 
+/* =========================================================
    BASE STYLES
- */
+========================================================= */
 
 * {
   box-sizing: border-box;
@@ -109,7 +111,6 @@ body {
   font-size: 15px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -129,16 +130,23 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
 img,
-video,
-svg {
+video {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 h1,
@@ -155,12 +163,12 @@ h6 {
 
 ::selection {
   background: var(--brand);
-  color: var(--surface);
+  color: var(--text-on-dark);
 }
 
-/* 
+/* =========================================================
    REUSABLE LAYOUT UTILITIES
- */
+========================================================= */
 
 .page-container {
   width: min(
@@ -172,6 +180,10 @@ h6 {
 
 .section-spacing {
   padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.section-spacing-sm {
+  padding-block: clamp(3rem, 5vw, 5rem);
 }
 
 .display-heading {
@@ -196,9 +208,9 @@ h6 {
   text-wrap: pretty;
 }
 
-/* 
+/* =========================================================
    BRAND UTILITIES
- */
+========================================================= */
 
 .text-brand-accent {
   color: var(--brand-accent);
@@ -209,7 +221,7 @@ h6 {
 }
 
 .border-brand-accent {
-  border-color: var(--brand-accent);
+  border-color: var(--border-accent);
 }
 
 .section-dark {
@@ -217,18 +229,28 @@ h6 {
   color: var(--text-on-dark);
 }
 
-/* 
-   FOCUS ACCESSIBILITY
- */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* =========================================================
+   ACCESSIBILITY & FOCUS
+========================================================= */
 
 :focus-visible {
   outline: 2px solid var(--brand-accent);
   outline-offset: 4px;
 }
 
-/* 
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* =========================================================
    SCROLLBAR
- */
+========================================================= */
 
 * {
   scrollbar-width: thin;
@@ -237,7 +259,6 @@ h6 {
 
 ::-webkit-scrollbar {
   width: 7px;
-  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -253,9 +274,9 @@ h6 {
   background: var(--brand-light);
 }
 
-/* 
+/* =========================================================
    REDUCED MOTION
- */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   html {

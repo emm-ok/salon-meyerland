@@ -352,7 +352,7 @@ model Review {
 model BusinessSettings {
   id                    String   @id @default("default")
 
-  businessName          String   @default("The Upper Hand Salon")
+  businessName          String   @default("Salon Meyerland")
   tagline               String?
   email                 String?
   phone                 String?

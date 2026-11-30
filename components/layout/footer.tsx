@@ -14,7 +14,7 @@
 
 //                     <div className="lg:col-span-2">
 //                         <Link href="/" className="font-display text-4xl">
-//                             The Upper Hand<span className="text-brand-light">.</span>
+//                             Salon Meyerland<span className="text-brand-light">.</span>
 //                         </Link>
 
 //                         <p className="mt-5 max-w-sm text-sm leading-7 text-white/55">
@@ -80,7 +80,7 @@
 
 //                 <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
 //                     <p>
-//                         © {new Date().getFullYear()} The Upper Hand Salon. All rights reserved.
+//                         © {new Date().getFullYear()} Salon Meyerland Salon. All rights reserved.
 //                     </p>
 
 //                     <p>Crafted with attention to detail.</p>
@@ -114,7 +114,7 @@ const footerNavigation = [
     {
         title: "Discover",
         links: [
-            { label: "About The Upper Hand", href: "/about" },
+            { label: "About Salon Meyerland", href: "/about" },
             { label: "Contact", href: "/contact" },
             { label: "Book an Appointment", href: "/book" },
         ],
@@ -132,11 +132,11 @@ export function Footer() {
                     <div className="max-w-sm">
                         <Link
                             href="/"
-                            aria-label="The Upper Hand Salon home"
+                            aria-label="Salon Meyerland home"
                             className="inline-flex flex-col"
                         >
                             <span className="font-[var(--font-playfair)] text-4xl tracking-tight">
-                                The Upper Hand<span className="text-[#D6A6A9]">.</span>
+                                Salon Meyerland<span className="text-[#D6A6A9]">.</span>
                             </span>
                             <span className="mt-1 text-[9px] font-semibold tracking-[0.34em] text-white/55">
                                 SALON
@@ -246,7 +246,7 @@ export function Footer() {
                 {/* Bottom bar */}
                 <div className="flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-white/40">
-                        © {currentYear} The Upper Hand Salon. All rights reserved.
+                        © {currentYear} Salon Meyerland. All rights reserved.
                     </p>
 
                     <div className="flex flex-wrap items-center gap-5">

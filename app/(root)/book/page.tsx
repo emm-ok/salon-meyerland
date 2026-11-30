@@ -31,16 +31,16 @@ export async function generateMetadata({
     const { service: slug } = await searchParams;
 
     if (!slug) {
-        return { title: "Book an Appointment | The Upper Hand Salon" };
+        return { title: "Book an Appointment | Salon Meyerland" };
     }
 
     const service = await getPublicServiceBySlug(slug);
 
     return {
         title: service
-            ? `${service.name} | Book at The Upper Hand Salon`
-            : "Service Not Found | The Upper Hand Salon",
-        description: service?.description ?? "Book your next appointment at The Upper Hand Salon.",
+            ? `${service.name} | Book at Salon Meyerland`
+            : "Service Not Found | Salon Meyerland",
+        description: service?.description ?? "Book your next appointment at Salon Meyerland.",
     };
 }
 

@@ -17,9 +17,9 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 export const metadata: Metadata = {
-    title: "Contact Us | The Upper Hand Salon",
+    title: "Contact Us | Salon Meyerland",
     description:
-        "Get in touch with The Upper Hand Salon in Houston, Texas. Find our location, opening hours, contact details, and send us an enquiry.",
+        "Get in touch with Salon Meyerland in Houston, Texas. Find our location, opening hours, contact details, and send us an enquiry.",
 };
 
 const socialIcons = {
@@ -276,7 +276,7 @@ export default function ContactPage() {
                     <Reveal className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-                                Visit The Upper Hand Salon
+                                Visit Salon Meyerland
                             </p>
 
                             <h2 className="font-[family-name:var(--font-playfair)] text-4xl text-foreground sm:text-5xl">
@@ -302,7 +302,7 @@ export default function ContactPage() {
                     <Reveal>
                         <div className="relative aspect-[16/9] min-h-[300px] overflow-hidden bg-border sm:min-h-[420px]">
                             <iframe
-                                title="The Upper Hand Salon location on Google Maps"
+                                title="Salon Meyerland location on Google Maps"
                                 src={mapsEmbedUrl}
                                 width="100%"
                                 height="100%"

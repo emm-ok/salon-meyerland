@@ -14,7 +14,7 @@ import { FinalCtaSection } from "@/components/home/final-cta";
 export const metadata: Metadata = {
   title: "Premium Barbering & Grooming in Houston",
   description:
-    "Discover The Upper Hand Salon in Houston, Texas. Explore premium haircuts, beard grooming, and personalized barbering services.",
+    "Discover Salon Meyerland in Houston, Texas. Explore premium haircuts, beard grooming, and personalized barbering services.",
 };
 
 export default function HomePage() {

@@ -172,12 +172,12 @@ function getEndTime(
 async function seedUsers() {
     const users = [
         {
-            name: "The Upper Hand Salon Owner",
+            name: "Salon Meyerland Owner",
             email: "owner@theupperhandsalon.test",
             role: "OWNER" as const,
         },
         {
-            name: "The Upper Hand Salon Administrator",
+            name: "Salon Meyerland Administrator",
             email: "admin@theupperhandsalon.test",
             role: "ADMIN" as const,
         },
@@ -1269,7 +1269,7 @@ async function seedReviews() {
  */
 
 async function main() {
-    console.log("\nStarting The Upper Hand Salon database seed...\n");
+    console.log("\nStarting Salon Meyerland database seed...\n");
 
     await seedUsers();
     await seedServiceCategories();
@@ -1286,13 +1286,13 @@ async function main() {
     // It is already initialized by your existing settings seed.
 
     console.log("\n----------------------------------------");
-    console.log("The Upper Hand Salon seed completed successfully.");
+    console.log("Salon Meyerland seed completed successfully.");
     console.log("----------------------------------------\n");
 }
 
 main()
     .catch((error) => {
-        console.error("\nThe Upper Hand Salon seed failed:");
+        console.error("\nSalon Meyerland seed failed:");
         console.error(error);
         process.exitCode = 1;
     })
@@ -1329,7 +1329,7 @@ main()
 //         create: {
 //             id: "default",
 
-//             businessName: "The Upper Hand Salon",
+//             businessName: "Salon Meyerland",
 //             tagline: "The Art of Looking Sharp.",
 
 //             city: "Houston",
@@ -1388,7 +1388,7 @@ main()
 //         },
 //     });
 
-//     console.log("The Upper Hand Salon business settings initialized.");
+//     console.log("Salon Meyerland business settings initialized.");
 // }
 
 // main()
