@@ -1,0 +1,386 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------
+// ENUMS
+// ---------------------------------------------
+
+enum UserRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  PARTIALLY_PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  BANK_TRANSFER
+  ONLINE
+  OTHER
+}
+
+enum PaymentProvider {
+  STRIPE
+  PAYSTACK
+  MANUAL
+  OTHER
+}
+
+enum Weekday {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+// ---------------------------------------------
+// ADMIN / STAFF USERS
+// ---------------------------------------------
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  role           UserRole @default(STAFF)
+  authProviderId String?  @unique
+
+  // A user can optionally be associated with a barber profile.
+  barber         Barber?
+
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([role])
+  @@map("users")
+}
+
+// ---------------------------------------------
+// SERVICE CATEGORIES
+// ---------------------------------------------
+
+model ServiceCategory {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+
+  services    Service[]
+
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([isActive, sortOrder])
+  @@map("service_categories")
+}
+
+// ---------------------------------------------
+// SERVICES
+// ---------------------------------------------
+
+model Service {
+  id          String          @id @default(uuid())
+  name        String
+  slug        String          @unique
+  description String?
+  image       String?
+
+  price       Decimal         @db.Decimal(10, 2)
+  durationMinutes Int
+
+  isActive    Boolean         @default(true)
+
+  categoryId  String
+  category    ServiceCategory @relation(fields: [categoryId],references: [id],onDelete: Restrict)
+
+  appointments Appointment[]
+
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([categoryId, isActive])
+  @@index([isActive])
+  @@map("services")
+}
+
+// ---------------------------------------------
+// BARBERS
+// ---------------------------------------------
+
+model Barber {
+  id                String   @id @default(uuid())
+  name              String
+  slug              String   @unique
+  title             String?
+  biography         String?
+  image             String?
+  specialties       String[] @default([])
+  yearsOfExperience Int?
+
+  isActive          Boolean  @default(true)
+
+  // Optional link to an authenticated staff account.
+  userId            String?  @unique
+  user              User?    @relation(fields: [userId],references: [id],onDelete: SetNull)
+
+  schedules         BarberSchedule[]
+  timeOff           BarberTimeOff[]
+  appointments      Appointment[]
+
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([isActive])
+  @@map("barbers")
+}
+
+// ---------------------------------------------
+// BARBER WORKING SCHEDULES
+// ---------------------------------------------
+
+model BarberSchedule {
+  id          String   @id @default(uuid())
+
+  barberId    String
+  barber      Barber   @relation(fields: [barberId],references: [id],onDelete: Cascade)
+
+  dayOfWeek   Weekday
+
+  // Local business time, not a UTC timestamp.
+  startTime   DateTime @db.Time(0)
+  endTime     DateTime @db.Time(0)
+
+  // Optional daily break.
+  breakStart  DateTime? @db.Time(0)
+  breakEnd    DateTime? @db.Time(0)
+
+  isAvailable Boolean  @default(true)
+
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  // One working schedule per barber per weekday.
+  @@unique([barberId, dayOfWeek])
+  @@index([dayOfWeek, isAvailable])
+  @@map("barber_schedules")
+}
+
+// ---------------------------------------------
+// BARBER TIME OFF
+// ---------------------------------------------
+
+model BarberTimeOff {
+  id          String   @id @default(uuid())
+
+  barberId    String
+  barber      Barber   @relation(fields: [barberId],references: [id],onDelete: Cascade)
+
+  startAt     DateTime @db.Timestamptz(3)
+  endAt       DateTime @db.Timestamptz(3)
+  reason      String?
+
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([barberId, startAt, endAt])
+  @@map("barber_time_off")
+}
+
+// ---------------------------------------------
+// CUSTOMERS
+// ---------------------------------------------
+
+model Customer {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  email       String?  @unique
+  phone       String   @unique
+
+  appointments Appointment[]
+  reviews      Review[]
+
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([lastName, firstName])
+  @@map("customers")
+}
+
+// ---------------------------------------------
+// APPOINTMENTS
+// ---------------------------------------------
+
+model Appointment {
+  id                  String            @id @default(uuid())
+
+  bookingReference    String            @unique
+
+  customerId          String
+  customer            Customer          @relation(fields: [customerId],references: [id],onDelete: Restrict)
+
+  barberId            String
+  barber              Barber            @relation(fields: [barberId],references: [id],onDelete: Restrict)
+
+  serviceId           String
+  service             Service           @relation(fields: [serviceId],references: [id],onDelete: Restrict)
+
+  startAt             DateTime          @db.Timestamptz(3)
+  endAt               DateTime          @db.Timestamptz(3)
+
+  status              AppointmentStatus @default(PENDING)
+
+  // Historical snapshots preserve the original booking terms
+  // if the service price or duration changes later.
+  serviceName         String
+  durationMinutes     Int
+  price               Decimal           @db.Decimal(10, 2)
+  currency            String            @default("USD") @db.VarChar(3)
+
+  customerNotes       String?
+  internalNotes       String?
+  cancellationReason  String?
+
+  payments            Payment[]
+  review              Review?
+
+  createdAt           DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([customerId, startAt])
+  @@index([barberId, startAt])
+  @@index([barberId, status, startAt])
+  @@index([serviceId])
+  @@index([status, startAt])
+  @@map("appointments")
+}
+
+// ---------------------------------------------
+// PAYMENTS
+// ---------------------------------------------
+
+model Payment {
+  id                String          @id @default(uuid())
+
+  appointmentId     String
+  appointment       Appointment     @relation(fields: [appointmentId],references: [id],onDelete: Restrict)
+
+  amount            Decimal         @db.Decimal(10, 2)
+  currency          String          @default("USD") @db.VarChar(3)
+
+  status            PaymentStatus   @default(PENDING)
+  method            PaymentMethod?
+  provider          PaymentProvider?
+
+  // ID returned by Stripe, Paystack, or another provider.
+  providerReference String?         @unique
+
+  paidAt            DateTime?       @db.Timestamptz(3)
+  refundedAt        DateTime?       @db.Timestamptz(3)
+
+  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([appointmentId, status])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+// ---------------------------------------------
+// REVIEWS
+// ---------------------------------------------
+
+model Review {
+  id            String      @id @default(uuid())
+
+  appointmentId String      @unique
+  appointment   Appointment @relation(fields: [appointmentId],references: [id],onDelete: Restrict)
+
+  customerId    String
+  customer      Customer    @relation(fields: [customerId],references: [id],onDelete: Restrict)
+
+  rating        Int
+  comment       String?
+  isPublished   Boolean     @default(false)
+
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@index([isPublished, createdAt])
+  @@index([customerId])
+  @@map("reviews")
+}
+
+// ---------------------------------------------
+// BUSINESS SETTINGS
+// ---------------------------------------------
+
+model BusinessSettings {
+  id                    String   @id @default("default")
+
+  businessName          String   @default("The Upper Hand Salon")
+  tagline               String?
+  email                 String?
+  phone                 String?
+  address               String?
+  city                  String   @default("Houston")
+  state                 String   @default("Texas")
+  country               String   @default("USA")
+
+  timezone              String   @default("America/Chicago")
+  currency              String   @default("USD") @db.VarChar(3)
+
+  // Salon-wide opening hours and holiday configuration.
+  // Example structure is described below.
+  openingHours          Json?
+
+  // Booking configuration.
+  bookingEnabled        Boolean  @default(true)
+  slotIntervalMinutes   Int      @default(15)
+  minimumNoticeHours    Int      @default(2)
+  advanceBookingDays    Int      @default(60)
+  cancellationWindowHours Int    @default(24)
+
+  // Payment configuration.
+  depositEnabled        Boolean  @default(false)
+  depositPercentage     Decimal? @db.Decimal(5, 2)
+
+  createdAt             DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("business_settings")
+}

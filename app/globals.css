@@ -1,0 +1,273 @@
+
+@import "tailwindcss";
+
+/* 
+   THE UPPER HAND SALON
+   Brand: Contemporary Luxury / Evergreen & Champagne
+ */
+
+:root {
+  /* Brand */
+  --brand: #183B35;
+  --brand-dark: #102B27;
+  --brand-light: #8FA99A;
+  --brand-accent: #B58A55;
+
+  /* Backgrounds */
+  --background: #F5F2EA;
+  --background-soft: #ECEDE6;
+  --background-dark: #102B27;
+  --surface: #FFFEFA;
+  --surface-muted: #F0EEE7;
+
+  /* Typography */
+  --foreground: #252D29;
+  --foreground-soft: #414B45;
+  --muted: #747D76;
+  --muted-light: #A2AAA3;
+  --text-on-dark: #F5F2EA;
+
+  /* Borders */
+  --border: #E2E2D9;
+  --border-dark: #354B43;
+  --border-accent: #B58A55;
+
+  /* Utility */
+  --success: #39765C;
+  --error: #B84A45;
+  --warning: #B58A55;
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+/* 
+   TAILWIND CSS V4 THEME MAPPINGS
+ */
+
+@theme inline {
+  /* Brand */
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+  --color-brand-accent: var(--brand-accent);
+
+  /* Backgrounds */
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-background-dark: var(--background-dark);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  /* Typography */
+  --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-text-on-dark: var(--text-on-dark);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
+  --color-border-accent: var(--border-accent);
+
+  /* Utility */
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+
+  /* Typography */
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-playfair);
+}
+
+/* 
+   BASE STYLES
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--surface);
+}
+
+/* 
+   REUSABLE LAYOUT UTILITIES
+ */
+
+.page-container {
+  width: min(
+    100% - (var(--page-gutter) * 2),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.display-heading {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* 
+   BRAND UTILITIES
+ */
+
+.text-brand-accent {
+  color: var(--brand-accent);
+}
+
+.bg-brand-accent {
+  background-color: var(--brand-accent);
+}
+
+.border-brand-accent {
+  border-color: var(--brand-accent);
+}
+
+.section-dark {
+  background-color: var(--background-dark);
+  color: var(--text-on-dark);
+}
+
+/* 
+   FOCUS ACCESSIBILITY
+ */
+
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 4px;
+}
+
+/* 
+   SCROLLBAR
+ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-light) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-light);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-light);
+}
+
+/* 
+   REDUCED MOTION
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
