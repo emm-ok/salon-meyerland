@@ -80,7 +80,7 @@
 
 //                 <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
 //                     <p>
-//                         © {new Date().getFullYear()} Salon Meyerland Salon. All rights reserved.
+//                         © {new Date().getFullYear()} Salon Meyerland. All rights reserved.
 //                     </p>
 
 //                     <p>Crafted with attention to detail.</p>
